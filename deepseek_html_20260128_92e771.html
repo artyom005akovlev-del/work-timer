@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⏱️ Таймер для работы</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-clock"></i> Таймер для работы</h1>
+            <p class="subtitle">60 минут работы / 15 минут отдыха</p>
+        </header>
+        
+        <main>
+            <div class="timer-display">
+                <div class="time" id="time">60:00</div>
+                <div class="phase" id="phase">РАБОТА</div>
+            </div>
+            
+            <div class="progress-container" id="progressContainer">
+                <div class="progress-bar work-progress" id="progressBar"></div>
+                <div class="progress-text" id="progressText">100%</div>
+            </div>
+            
+            <div class="status" id="status"></div>
+            
+            <div class="controls">
+                <button id="toggleBtn" class="btn-primary">
+                    <i class="fas fa-pause"></i> Пауза
+                </button>
+                <button id="skipBtn" class="btn-secondary">
+                    <i class="fas fa-forward"></i> Пропустить
+                </button>
+                <button id="resetBtn" class="btn-tertiary">
+                    <i class="fas fa-redo"></i> Сброс
+                </button>
+            </div>
+            
+            <div class="rewind-controls">
+                <button onclick="rewindTime(-300)" class="rewind-btn">
+                    <i class="fas fa-backward"></i> -5 мин
+                </button>
+                <button onclick="rewindTime(-60)" class="rewind-btn">
+                    <i class="fas fa-step-backward"></i> -1 мин
+                </button>
+                <button onclick="rewindTime(60)" class="rewind-btn">
+                    <i class="fas fa-step-forward"></i> +1 мин
+                </button>
+                <button onclick="rewindTime(300)" class="rewind-btn">
+                    <i class="fas fa-forward"></i> +5 мин
+                </button>
+                <button onclick="finishNow()" class="rewind-btn">
+                    <i class="fas fa-fast-forward"></i> Завершить
+                </button>
+            </div>
+            
+            <div class="instructions">
+                <h3><i class="fas fa-info-circle"></i> Как пользоваться:</h3>
+                <ul>
+                    <li>Таймер автоматически переключается: 60 мин работа → 15 мин отдых</li>
+                    <li><strong>Кликните на полоску прогресса</strong> для перемотки времени</li>
+                    <li>Используйте кнопки для управления</li>
+                    <li>Состояние сохраняется в браузере</li>
+                    <li>Работает на всех устройствах</li>
+                </ul>
+            </div>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
